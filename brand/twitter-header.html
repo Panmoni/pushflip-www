@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PushFlip — Twitter Header</title>
+    <meta
+      name="description"
+      content="PushFlip Twitter/X profile header (1500x500)."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0a0a0f;
+        --surface: #12121a;
+        --border: #1e1e2e;
+        --text: #e0e0e8;
+        --muted: #7a7a8e;
+        --accent: #9945ff;
+        --accent-glow: rgba(153, 69, 255, 0.3);
+        --green: #14f195;
+        --green-glow: rgba(20, 241, 149, 0.2);
+      }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(153, 69, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(153, 69, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 0;
+      }
+
+      .bg-glow {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(150px);
+        opacity: 0.1;
+        z-index: 0;
+        pointer-events: none;
+        background: var(--accent);
+        top: -200px;
+        right: -100px;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+
+      header.page-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 64px;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .logo-text span {
+        color: var(--accent);
+      }
+
+      .badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .page-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .page-title .accent {
+        background: linear-gradient(135deg, var(--accent), var(--green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 620px;
+        margin: 0 auto 56px;
+        line-height: 1.6;
+      }
+
+      .subtitle .url {
+        font-family: "JetBrains Mono", monospace;
+        color: var(--green);
+      }
+
+      .section {
+        margin-bottom: 56px;
+      }
+
+      .section__title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: lowercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 20px;
+      }
+
+      /* ==========================================================
+       THE ACTUAL BANNER — exact 1500 x 500, pixel-locked.
+       Glow is done with radial-gradient backgrounds instead of
+       filter: blur() so that screenshot tools (DevTools, OS area
+       capture, headless browsers) render it identically.
+       ========================================================== */
+      .tw-banner {
+        width: 1500px;
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+        color: #e0e0e8;
+        flex-shrink: 0;
+        background:
+          radial-gradient(
+            ellipse 1100px 800px at 88% -10%,
+            rgba(153, 69, 255, 0.28),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 1000px 700px at 25% 130%,
+            rgba(20, 241, 149, 0.12),
+            transparent 55%
+          ),
+          #0a0a0f;
+      }
+
+      .tw-banner__grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(153, 69, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(153, 69, 255, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+
+      .tw-banner__cards {
+        position: absolute;
+        left: 90px;
+        top: 140px;
+        display: flex;
+        gap: 18px;
+      }
+
+      .tw-card {
+        width: 95px;
+        height: 135px;
+        background: linear-gradient(145deg, #12121a, #1a1a2e);
+        border: 1px solid #1e1e2e;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        color: #e0e0e8;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .tw-card:nth-child(1) {
+        transform: rotate(-12deg) translateY(4px);
+      }
+      .tw-card:nth-child(2) {
+        transform: rotate(-4deg) translateY(-6px);
+      }
+      .tw-card:nth-child(3) {
+        transform: rotate(4deg) translateY(-6px);
+      }
+      .tw-card:nth-child(4) {
+        transform: rotate(12deg) translateY(4px);
+      }
+
+      .tw-banner__content {
+        position: absolute;
+        left: 640px;
+        top: 95px;
+        right: 90px;
+      }
+
+      .tw-banner__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        font-size: 17px;
+        font-weight: 500;
+        color: #14f195;
+        background: rgba(20, 241, 149, 0.12);
+        border: 1px solid rgba(20, 241, 149, 0.25);
+        border-radius: 999px;
+        padding: 9px 22px;
+        margin-bottom: 28px;
+      }
+
+      .tw-banner__tag::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: #14f195;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #14f195;
+      }
+
+      .tw-banner__headline {
+        font-size: 88px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        margin: 0 0 22px;
+      }
+
+      .tw-banner__headline .accent {
+        background: linear-gradient(135deg, #9945ff, #14f195);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tw-banner__sub {
+        font-size: 20px;
+        color: #7a7a8e;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        line-height: 1.5;
+        max-width: 760px;
+        margin: 0;
+      }
+
+      .tw-banner__sig {
+        position: absolute;
+        right: 90px;
+        bottom: 60px;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        font-size: 16px;
+        color: #7a7a8e;
+        letter-spacing: 0.08em;
+        text-transform: lowercase;
+      }
+
+      .tw-banner__sig .dot {
+        color: #14f195;
+        margin: 0 6px;
+      }
+
+      /* ==========================================================
+       Preview wrapper — scales the 1500x500 banner to fit.
+       ========================================================== */
+      .preview-wrap {
+        width: 100%;
+        max-width: 990px;
+        margin: 0 auto;
+        aspect-ratio: 3 / 1;
+        position: relative;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        overflow: hidden;
+        background: #000;
+      }
+
+      .preview-wrap .tw-banner {
+        transform-origin: top left;
+      }
+
+      /* Safe-zone overlay */
+      .safe-zones {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        display: none;
+      }
+
+      .safe-zones.is-on {
+        display: block;
+      }
+
+      .safe-zones__profile {
+        position: absolute;
+        left: 2%;
+        bottom: -10%;
+        width: 27%;
+        aspect-ratio: 1 / 1;
+        border: 2px dashed rgba(153, 69, 255, 0.6);
+        border-radius: 50%;
+        background: rgba(153, 69, 255, 0.08);
+      }
+
+      .safe-zones__label {
+        position: absolute;
+        bottom: 8%;
+        left: 4%;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: #9945ff;
+        background: rgba(10, 10, 15, 0.9);
+        padding: 4px 10px;
+        border-radius: 4px;
+      }
+
+      .toggle-row {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .toggle-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: var(--muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .toggle-btn:hover {
+        border-color: var(--accent);
+        color: var(--text);
+      }
+
+      .toggle-btn.is-active {
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 20px var(--accent-glow);
+      }
+
+      /* Capture CTA */
+      .capture-cta {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 40px 32px;
+        text-align: center;
+      }
+
+      .capture-cta__kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--green);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 12px;
+      }
+
+      .capture-cta__title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        letter-spacing: -0.01em;
+      }
+
+      .capture-cta__lede {
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 580px;
+        margin: 0 auto 28px;
+        line-height: 1.6;
+      }
+
+      .capture-cta__actions {
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 14px 30px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 20px var(--accent-glow);
+      }
+
+      .btn--primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .btn--primary:hover {
+        background: #8533e6;
+        box-shadow: 0 0 30px var(--accent-glow);
+      }
+
+      /* Notes */
+      .notes {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 28px 32px;
+        font-size: 0.92rem;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .notes h3 {
+        color: var(--text);
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+        margin-top: 20px;
+      }
+
+      .notes h3:first-child {
+        margin-top: 0;
+      }
+
+      .notes ol,
+      .notes ul {
+        padding-left: 22px;
+        margin-bottom: 8px;
+      }
+
+      .notes li {
+        margin-bottom: 6px;
+      }
+
+      .notes code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        background: #0a0a0f;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--green);
+      }
+
+      .notes pre {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        background: #0a0a0f;
+        padding: 16px;
+        border-radius: 8px;
+        overflow-x: auto;
+        margin-top: 8px;
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      .back-link-wrap {
+        text-align: center;
+        margin-top: 56px;
+      }
+
+      .back-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-decoration: none;
+        margin: 0 12px;
+      }
+
+      .back-link:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+      <header class="page-header">
+        <a href="../index.html" class="logo-text">push<span>flip</span></a>
+        <div class="badge">Twitter Header</div>
+      </header>
+
+      <h1 class="page-title">Twitter <span class="accent">header</span>.</h1>
+      <p class="subtitle">
+        1500×500 profile banner for <span class="url">x.com/pushflip</span>.
+        Designed around Twitter's profile-pic overlap zone in the bottom-left.
+      </p>
+
+      <!-- ============ SCALED PREVIEW ============ -->
+      <section class="section">
+        <div class="section__title">// preview (scaled to fit)</div>
+        <div class="preview-wrap" id="previewWrap">
+          <div class="tw-banner" id="bannerPreview">
+            <div class="tw-banner__grid"></div>
+
+            <div class="tw-banner__cards">
+              <div class="tw-card">&#9824;</div>
+              <div class="tw-card">&#9829;</div>
+              <div class="tw-card">&#9830;</div>
+              <div class="tw-card">&#9827;</div>
+            </div>
+
+            <div class="tw-banner__content">
+              <div class="tw-banner__tag">Building on Solana</div>
+              <h2 class="tw-banner__headline">
+                Push your luck.<br /><span class="accent">On-chain.</span>
+              </h2>
+              <p class="tw-banner__sub">
+                A crypto-native card game · Provably fair randomness ·
+                Deflationary $FLIP
+              </p>
+            </div>
+
+            <div class="tw-banner__sig">
+              pushflip.xyz <span class="dot">·</span> @pushflip
+            </div>
+          </div>
+
+          <div class="safe-zones" id="safeZones">
+            <div class="safe-zones__profile"></div>
+            <div class="safe-zones__label">profile pic</div>
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <button class="toggle-btn" id="safeToggle" type="button">
+            Show profile-pic zone
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ CAPTURE CTA ============ -->
+      <section class="section">
+        <div class="section__title">// capture</div>
+        <div class="capture-cta">
+          <div class="capture-cta__kicker">// ready to ship</div>
+          <div class="capture-cta__title">Open the raw banner page</div>
+          <p class="capture-cta__lede">
+            The banner lives on a chrome-free page at its exact 1500×500 size,
+            with no scroll containers or parent transforms to confuse screenshot
+            tools. Open it, then capture using whichever method works best for
+            you.
+          </p>
+          <div class="capture-cta__actions">
+            <a
+              href="twitter-header-raw.html"
+              target="_blank"
+              rel="noopener"
+              class="btn btn--primary"
+              >Open raw banner →</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ HOW TO EXPORT ============ -->
+      <section class="section">
+        <div class="section__title">// how to export to PNG</div>
+        <div class="notes">
+          <h3>
+            Option 1 — DevTools node screenshot (pixel-perfect, any screen size)
+          </h3>
+          <ol>
+            <li>
+              Open
+              <a
+                href="twitter-header-raw.html"
+                target="_blank"
+                rel="noopener"
+                style="color: var(--green)"
+                >twitter-header-raw.html</a
+              >
+              in Chrome or Firefox.
+            </li>
+            <li>
+              Right-click anywhere on the banner → <strong>Inspect</strong>.
+            </li>
+            <li>
+              In the Elements panel, select
+              <code>&lt;div class="tw-banner"&gt;</code>.
+            </li>
+            <li>
+              <strong>Chrome:</strong> Cmd/Ctrl+Shift+P → type
+              <em>"Capture node screenshot"</em> → Enter.
+            </li>
+            <li>
+              <strong>Firefox:</strong> Right-click the node in the inspector →
+              <em>"Screenshot Node"</em>.
+            </li>
+            <li>
+              You get a PNG at exactly 1500×500. Upload directly to X/Twitter.
+            </li>
+          </ol>
+          <p>
+            This is the only method guaranteed to work on any display size. The
+            previous setup (banner inside a scrolling wrapper) caused DevTools
+            to cut the capture off — the raw page fixes that by giving the
+            banner its own document root.
+          </p>
+
+          <h3>
+            Option 2 — OS area screenshot (only if your display is ≥1500px wide)
+          </h3>
+          <ol>
+            <li>
+              Open
+              <a
+                href="twitter-header-raw.html"
+                target="_blank"
+                rel="noopener"
+                style="color: var(--green)"
+                >twitter-header-raw.html</a
+              >.
+            </li>
+            <li>
+              <strong>macOS:</strong> Cmd+Shift+4 → drag a box around the
+              banner.
+            </li>
+            <li><strong>Windows:</strong> Win+Shift+S → drag a box.</li>
+            <li>Alignment is fiddly — prefer Option 1 for precision.</li>
+          </ol>
+
+          <h3>Option 3 — Headless browser (automation)</h3>
+          <pre>
+npx playwright screenshot \
+  --viewport-size=1500,500 \
+  --full-page=false \
+  http://localhost:8080/brand/twitter-header-raw.html \
+  pushflip-twitter-header.png</pre
+          >
+          <p style="margin-top: 8px">
+            The raw page renders the banner at the document root, so the
+            viewport capture matches the banner exactly.
+          </p>
+        </div>
+      </section>
+
+      <!-- ============ SAFE ZONE NOTES ============ -->
+      <section class="section">
+        <div class="section__title">// safe-zone notes</div>
+        <div class="notes">
+          <h3>What's at risk of being cropped or covered</h3>
+          <ul>
+            <li>
+              <strong>Profile picture overlap:</strong> Twitter overlays a
+              circular profile pic at the bottom-left. Roughly the bottom-left
+              <code>300×300px</code> region is partially covered. The current
+              design keeps that zone intentionally empty.
+            </li>
+            <li>
+              <strong>Mobile cropping:</strong> On some mobile layouts Twitter
+              may crop 5–10% off the top and bottom edges. Critical content sits
+              in the vertical center band.
+            </li>
+            <li>
+              <strong>Side padding:</strong> All text and card elements sit at
+              least 90px in from the left/right edges.
+            </li>
+          </ul>
+
+          <h3>Font fallback</h3>
+          <p>
+            The banner uses <strong>Space Grotesk</strong> (loaded via Google
+            Fonts) with <code>Helvetica Neue</code> /
+            <code>Arial</code> fallbacks. When you capture via DevTools or
+            browser screenshot, the loaded Google Font is used, so the exported
+            PNG matches what you see.
+          </p>
+
+          <h3>Customizing</h3>
+          <ul>
+            <li>
+              Subtitle text: edit <code>.tw-banner__sub</code> in both
+              <code>twitter-header.html</code> and
+              <code>twitter-header-raw.html</code>.
+            </li>
+            <li>Signature: edit <code>.tw-banner__sig</code>.</li>
+            <li>
+              Glows: the banner background is now a stack of
+              <code>radial-gradient</code>s on <code>.tw-banner</code>. Adjust
+              the stops for intensity.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="back-link-wrap">
+        <a href="../index.html" class="back-link">← home</a>
+        <a href="logo.html" class="back-link">logo</a>
+        <a
+          href="twitter-header-raw.html"
+          class="back-link"
+          target="_blank"
+          rel="noopener"
+          >raw banner →</a
+        >
+      </div>
+    </div>
+
+    <script>
+      // Safe-zone toggle
+      const toggle = document.getElementById("safeToggle");
+      const zones = document.getElementById("safeZones");
+      toggle.addEventListener("click", () => {
+        const on = zones.classList.toggle("is-on");
+        toggle.classList.toggle("is-active", on);
+        toggle.textContent = on
+          ? "Hide profile-pic zone"
+          : "Show profile-pic zone";
+      });
+
+      // Fit the scaled preview exactly to its wrapper width on load + resize
+      const wrap = document.getElementById("previewWrap");
+      const banner = document.getElementById("bannerPreview");
+      function fitPreview() {
+        const w = wrap.clientWidth;
+        banner.style.transform = `scale(${w / 1500})`;
+      }
+      fitPreview();
+      window.addEventListener("resize", fitPreview);
+    </script>
+  </body>
+</html>

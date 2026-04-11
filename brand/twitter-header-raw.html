@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PushFlip — Twitter Header (raw)</title>
+    <meta
+      name="description"
+      content="PushFlip Twitter/X profile header — raw 1500x500 for capture."
+    />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /*
+     * This page contains ONLY the 1500x500 banner at its top-left corner.
+     * No page chrome. No scroll containers. No parent transforms.
+     * Workflow:
+     *   1. Open this page in Chrome/Firefox.
+     *   2. Right-click the banner → Inspect.
+     *   3. Select <div class="tw-banner"> in the inspector.
+     *   4. Chrome: Cmd/Ctrl+Shift+P → "Capture node screenshot" → Enter.
+     *      Firefox: Right-click the node → "Screenshot Node".
+     *   5. You get a pixel-exact 1500x500 PNG.
+     *
+     * If your display is ≥1500px wide you can also just take an OS-level area
+     * screenshot of the banner (Cmd+Shift+4 on macOS, Snip & Sketch on Windows).
+     */
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        min-height: 100vh;
+      }
+
+      .tw-banner {
+        width: 1500px;
+        height: 500px;
+        position: relative;
+        overflow: hidden;
+        font-family: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+        color: #e0e0e8;
+        background:
+          radial-gradient(
+            ellipse 1100px 800px at 88% -10%,
+            rgba(153, 69, 255, 0.28),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 1000px 700px at 25% 130%,
+            rgba(20, 241, 149, 0.12),
+            transparent 55%
+          ),
+          #0a0a0f;
+      }
+
+      .tw-banner__grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(153, 69, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(153, 69, 255, 0.05) 1px, transparent 1px);
+        background-size: 60px 60px;
+      }
+
+      .tw-banner__cards {
+        position: absolute;
+        left: 90px;
+        top: 140px;
+        display: flex;
+        gap: 18px;
+      }
+
+      .tw-card {
+        width: 95px;
+        height: 135px;
+        background: linear-gradient(145deg, #12121a, #1a1a2e);
+        border: 1px solid #1e1e2e;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        color: #e0e0e8;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .tw-card:nth-child(1) {
+        transform: rotate(-12deg) translateY(4px);
+      }
+      .tw-card:nth-child(2) {
+        transform: rotate(-4deg) translateY(-6px);
+      }
+      .tw-card:nth-child(3) {
+        transform: rotate(4deg) translateY(-6px);
+      }
+      .tw-card:nth-child(4) {
+        transform: rotate(12deg) translateY(4px);
+      }
+
+      .tw-banner__content {
+        position: absolute;
+        left: 640px;
+        top: 95px;
+        right: 90px;
+      }
+
+      .tw-banner__tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        font-size: 17px;
+        font-weight: 500;
+        color: #14f195;
+        background: rgba(20, 241, 149, 0.12);
+        border: 1px solid rgba(20, 241, 149, 0.25);
+        border-radius: 999px;
+        padding: 9px 22px;
+        margin-bottom: 28px;
+      }
+
+      .tw-banner__tag::before {
+        content: "";
+        width: 9px;
+        height: 9px;
+        background: #14f195;
+        border-radius: 50%;
+        box-shadow: 0 0 12px #14f195;
+      }
+
+      .tw-banner__headline {
+        font-size: 88px;
+        font-weight: 700;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+        margin: 0 0 22px;
+      }
+
+      .tw-banner__headline .accent {
+        background: linear-gradient(135deg, #9945ff, #14f195);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .tw-banner__sub {
+        font-size: 20px;
+        color: #7a7a8e;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        line-height: 1.5;
+        max-width: 760px;
+        margin: 0;
+      }
+
+      .tw-banner__sig {
+        position: absolute;
+        right: 90px;
+        bottom: 60px;
+        font-family: "JetBrains Mono", "Courier New", monospace;
+        font-size: 16px;
+        color: #7a7a8e;
+        letter-spacing: 0.08em;
+        text-transform: lowercase;
+      }
+
+      .tw-banner__sig .dot {
+        color: #14f195;
+        margin: 0 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="tw-banner" id="banner">
+      <div class="tw-banner__grid"></div>
+
+      <div class="tw-banner__cards">
+        <div class="tw-card">&#9824;</div>
+        <div class="tw-card">&#9829;</div>
+        <div class="tw-card">&#9830;</div>
+        <div class="tw-card">&#9827;</div>
+      </div>
+
+      <div class="tw-banner__content">
+        <div class="tw-banner__tag">Building on Solana</div>
+        <h1 class="tw-banner__headline">
+          Push your luck.<br /><span class="accent">On-chain.</span>
+        </h1>
+        <p class="tw-banner__sub">
+          A crypto-native card game · Provably fair randomness · Deflationary
+          $FLIP
+        </p>
+      </div>
+
+      <div class="tw-banner__sig">
+        pushflip.xyz <span class="dot">·</span> @pushflip
+      </div>
+    </div>
+  </body>
+</html>

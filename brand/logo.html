@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PushFlip — Brand Mark</title>
+    <meta name="description" content="PushFlip logo preview and downloads." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0a0a0f;
+        --surface: #12121a;
+        --border: #1e1e2e;
+        --text: #e0e0e8;
+        --muted: #7a7a8e;
+        --accent: #9945ff;
+        --accent-glow: rgba(153, 69, 255, 0.3);
+        --green: #14f195;
+      }
+
+      body {
+        font-family: "Space Grotesk", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(153, 69, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(153, 69, 255, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 0;
+      }
+
+      .bg-glow {
+        position: fixed;
+        width: 600px;
+        height: 600px;
+        border-radius: 50%;
+        filter: blur(150px);
+        opacity: 0.12;
+        z-index: 0;
+        pointer-events: none;
+        background: var(--accent);
+        top: -200px;
+        right: -100px;
+      }
+
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 32px 24px 80px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 72px;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .logo-text span {
+        color: var(--accent);
+      }
+
+      .badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 500;
+        padding: 4px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+
+      .page-title {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .page-title .accent {
+        background: linear-gradient(135deg, var(--accent), var(--green));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 620px;
+        margin: 0 auto 64px;
+        line-height: 1.6;
+      }
+
+      /* Hero — two variants side by side */
+      .hero-logos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        max-width: 760px;
+        margin: 0 auto 80px;
+      }
+
+      @media (max-width: 680px) {
+        .hero-logos {
+          grid-template-columns: 1fr;
+          gap: 56px;
+        }
+      }
+
+      .hero-logo {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .hero-logo svg {
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        filter: drop-shadow(0 20px 50px rgba(153, 69, 255, 0.25));
+      }
+
+      .hero-logo figcaption {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 500;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+      }
+
+      .hero-logo figcaption .accent {
+        color: var(--green);
+      }
+
+      /* Avatar preview — shows the avatar variant circle-cropped as Twitter would */
+      .avatar-preview {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .avatar-preview__crop {
+        width: 128px;
+        height: 128px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 3px solid var(--bg);
+        box-shadow:
+          0 0 0 1px var(--border),
+          0 10px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      .avatar-preview__crop img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .avatar-preview__label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--muted);
+      }
+
+      .section {
+        margin-bottom: 56px;
+      }
+
+      .section__title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        color: var(--muted);
+        text-transform: lowercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 20px;
+      }
+
+      .section__title .accent {
+        color: var(--green);
+      }
+
+      .sizes {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        padding: 56px 32px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+
+      .size {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .size img {
+        display: block;
+      }
+
+      .size__label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      /* Circle-cropped size test for the avatar variant */
+      .sizes--circle .size img {
+        border-radius: 50%;
+      }
+
+      .downloads {
+        display: flex;
+        gap: 16px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .download-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text);
+        text-decoration: none;
+        padding: 12px 28px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        transition: all 0.2s;
+      }
+
+      .download-link:hover {
+        border-color: var(--accent);
+        box-shadow: 0 0 20px var(--accent-glow);
+      }
+
+      .download-link--primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+
+      .download-link--primary:hover {
+        background: #8533e6;
+        box-shadow: 0 0 30px var(--accent-glow);
+      }
+
+      .notes {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px 28px;
+        font-size: 0.88rem;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .notes strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .notes code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        background: #0a0a0f;
+        padding: 2px 6px;
+        border-radius: 4px;
+        color: var(--green);
+      }
+
+      .notes p + p {
+        margin-top: 12px;
+      }
+
+      .back-link-wrap {
+        text-align: center;
+        margin-top: 56px;
+      }
+
+      .back-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        color: var(--muted);
+        text-decoration: none;
+        transition: color 0.2s;
+        margin: 0 12px;
+      }
+
+      .back-link:hover {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <div class="container">
+      <header>
+        <a href="../index.html" class="logo-text">push<span>flip</span></a>
+        <div class="badge">Brand</div>
+      </header>
+
+      <h1 class="page-title">The <span class="accent">mark</span>.</h1>
+      <p class="subtitle">
+        Two variants on the same dark tile.
+        <strong style="color: var(--text)">Primary</strong>
+        for the site, marketing, and anywhere the tile sits on a dark surface.
+        <strong style="color: var(--text)">Avatar</strong> uses white cards with
+        brand-colored purple/green suits for maximum contrast at profile-picture
+        sizes.
+      </p>
+
+      <!-- ============ HERO: BOTH VARIANTS ============ -->
+      <div class="hero-logos">
+        <figure class="hero-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+            role="img"
+            aria-label="PushFlip primary logo"
+          >
+            <title>PushFlip (primary)</title>
+            <defs>
+              <linearGradient id="pfBrandA" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#9945ff" />
+                <stop offset="100%" stop-color="#14f195" />
+              </linearGradient>
+              <linearGradient
+                id="pfCardFaceA"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#1a1a2e" />
+                <stop offset="100%" stop-color="#12121a" />
+              </linearGradient>
+              <radialGradient id="pfGlowA" cx="50%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#9945ff" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#9945ff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="512" height="512" fill="#0a0a0f" />
+            <g stroke="#9945ff" stroke-opacity="0.06" stroke-width="1">
+              <line x1="0" y1="64" x2="512" y2="64" />
+              <line x1="0" y1="128" x2="512" y2="128" />
+              <line x1="0" y1="192" x2="512" y2="192" />
+              <line x1="0" y1="256" x2="512" y2="256" />
+              <line x1="0" y1="320" x2="512" y2="320" />
+              <line x1="0" y1="384" x2="512" y2="384" />
+              <line x1="0" y1="448" x2="512" y2="448" />
+              <line x1="64" y1="0" x2="64" y2="512" />
+              <line x1="128" y1="0" x2="128" y2="512" />
+              <line x1="192" y1="0" x2="192" y2="512" />
+              <line x1="256" y1="0" x2="256" y2="512" />
+              <line x1="320" y1="0" x2="320" y2="512" />
+              <line x1="384" y1="0" x2="384" y2="512" />
+              <line x1="448" y1="0" x2="448" y2="512" />
+            </g>
+            <rect width="512" height="512" fill="url(#pfGlowA)" />
+            <g transform="rotate(-14 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceA)"
+                stroke="#33334a"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="38"
+                fill="#e0e0e8"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9824;
+              </text>
+            </g>
+            <g transform="rotate(-5 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceA)"
+                stroke="#33334a"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="38"
+                fill="#e0e0e8"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9829;
+              </text>
+            </g>
+            <g transform="rotate(5 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceA)"
+                stroke="#33334a"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="38"
+                fill="#e0e0e8"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9830;
+              </text>
+            </g>
+            <g transform="rotate(14 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceA)"
+                stroke="#33334a"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="38"
+                fill="#e0e0e8"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9827;
+              </text>
+              <text
+                x="256"
+                y="250"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="72"
+                fill="#e0e0e8"
+                fill-opacity="0.9"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9827;
+              </text>
+            </g>
+            <text
+              x="256"
+              y="450"
+              font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
+              font-size="58"
+              font-weight="700"
+              fill="url(#pfBrandA)"
+              text-anchor="middle"
+              letter-spacing="-2"
+            >
+              pushflip
+            </text>
+          </svg>
+          <figcaption>
+            // <span class="accent">primary</span> — dark cards
+          </figcaption>
+        </figure>
+
+        <figure class="hero-logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 512 512"
+            role="img"
+            aria-label="PushFlip avatar logo"
+          >
+            <title>PushFlip (avatar)</title>
+            <defs>
+              <linearGradient id="pfBrandB" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#9945ff" />
+                <stop offset="100%" stop-color="#14f195" />
+              </linearGradient>
+              <linearGradient
+                id="pfCardFaceB"
+                x1="0%"
+                y1="0%"
+                x2="0%"
+                y2="100%"
+              >
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#e8e8ec" />
+              </linearGradient>
+              <radialGradient id="pfGlowB" cx="50%" cy="30%" r="75%">
+                <stop offset="0%" stop-color="#9945ff" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#9945ff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="512" height="512" fill="#0a0a0f" />
+            <g stroke="#9945ff" stroke-opacity="0.06" stroke-width="1">
+              <line x1="0" y1="64" x2="512" y2="64" />
+              <line x1="0" y1="128" x2="512" y2="128" />
+              <line x1="0" y1="192" x2="512" y2="192" />
+              <line x1="0" y1="256" x2="512" y2="256" />
+              <line x1="0" y1="320" x2="512" y2="320" />
+              <line x1="0" y1="384" x2="512" y2="384" />
+              <line x1="0" y1="448" x2="512" y2="448" />
+              <line x1="64" y1="0" x2="64" y2="512" />
+              <line x1="128" y1="0" x2="128" y2="512" />
+              <line x1="192" y1="0" x2="192" y2="512" />
+              <line x1="256" y1="0" x2="256" y2="512" />
+              <line x1="320" y1="0" x2="320" y2="512" />
+              <line x1="384" y1="0" x2="384" y2="512" />
+              <line x1="448" y1="0" x2="448" y2="512" />
+            </g>
+            <rect width="512" height="512" fill="url(#pfGlowB)" />
+            <g transform="rotate(-14 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceB)"
+                stroke="#c8c8d0"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="42"
+                font-weight="700"
+                fill="#9945ff"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9824;
+              </text>
+            </g>
+            <g transform="rotate(-5 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceB)"
+                stroke="#c8c8d0"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="42"
+                font-weight="700"
+                fill="#14f195"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9829;
+              </text>
+            </g>
+            <g transform="rotate(5 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceB)"
+                stroke="#c8c8d0"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="42"
+                font-weight="700"
+                fill="#14f195"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9830;
+              </text>
+            </g>
+            <g transform="rotate(14 256 650)">
+              <rect
+                x="186"
+                y="130"
+                width="140"
+                height="200"
+                rx="14"
+                fill="url(#pfCardFaceB)"
+                stroke="#c8c8d0"
+                stroke-width="2"
+              />
+              <text
+                x="204"
+                y="168"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="42"
+                font-weight="700"
+                fill="#9945ff"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9827;
+              </text>
+              <text
+                x="256"
+                y="250"
+                font-family="Georgia, 'Times New Roman', serif"
+                font-size="80"
+                fill="#9945ff"
+                text-anchor="middle"
+                dominant-baseline="central"
+              >
+                &#9827;
+              </text>
+            </g>
+            <text
+              x="256"
+              y="450"
+              font-family="'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
+              font-size="58"
+              font-weight="700"
+              fill="url(#pfBrandB)"
+              text-anchor="middle"
+              letter-spacing="-2"
+            >
+              pushflip
+            </text>
+          </svg>
+          <figcaption>
+            // <span class="accent">avatar</span> — white cards
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- ============ PRIMARY — SIZES ============ -->
+      <section class="section">
+        <div class="section__title">// primary — sizes</div>
+        <div class="sizes">
+          <div class="size">
+            <img
+              src="logo.svg"
+              width="192"
+              height="192"
+              alt="PushFlip primary logo at 192 pixels"
+            />
+            <div class="size__label">192×192</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo.svg"
+              width="96"
+              height="96"
+              alt="PushFlip primary logo at 96 pixels"
+            />
+            <div class="size__label">96×96</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo.svg"
+              width="48"
+              height="48"
+              alt="PushFlip primary logo at 48 pixels"
+            />
+            <div class="size__label">48×48</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo.svg"
+              width="32"
+              height="32"
+              alt="PushFlip primary logo at 32 pixels"
+            />
+            <div class="size__label">32×32</div>
+          </div>
+        </div>
+        <div class="downloads" style="margin-top: 24px">
+          <a
+            href="logo.svg"
+            download="pushflip-logo.svg"
+            class="download-link download-link--primary"
+            >Download primary SVG</a
+          >
+          <a
+            href="logo.svg"
+            target="_blank"
+            rel="noopener"
+            class="download-link"
+            >View source</a
+          >
+        </div>
+      </section>
+
+      <!-- ============ AVATAR — SIZES (CIRCLE CROP) ============ -->
+      <section class="section">
+        <div class="section__title">
+          // avatar — <span class="accent">circle-cropped sizes</span>
+        </div>
+        <div class="sizes sizes--circle">
+          <div class="size">
+            <img
+              src="logo-avatar.svg"
+              width="192"
+              height="192"
+              alt="PushFlip avatar logo at 192 pixels"
+            />
+            <div class="size__label">192×192</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo-avatar.svg"
+              width="128"
+              height="128"
+              alt="PushFlip avatar logo at 128 pixels"
+            />
+            <div class="size__label">128×128 (twitter)</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo-avatar.svg"
+              width="64"
+              height="64"
+              alt="PushFlip avatar logo at 64 pixels"
+            />
+            <div class="size__label">64×64</div>
+          </div>
+          <div class="size">
+            <img
+              src="logo-avatar.svg"
+              width="48"
+              height="48"
+              alt="PushFlip avatar logo at 48 pixels"
+            />
+            <div class="size__label">48×48</div>
+          </div>
+        </div>
+        <div class="downloads" style="margin-top: 24px">
+          <a
+            href="logo-avatar.svg"
+            download="pushflip-avatar.svg"
+            class="download-link download-link--primary"
+            >Download avatar SVG</a
+          >
+          <a
+            href="logo-avatar.svg"
+            target="_blank"
+            rel="noopener"
+            class="download-link"
+            >View source</a
+          >
+        </div>
+      </section>
+
+      <!-- ============ NOTES ============ -->
+      <section class="section">
+        <div class="section__title">// notes</div>
+        <div class="notes">
+          <p>
+            <strong>When to use which.</strong> The primary mark is designed for
+            the site, documentation, and marketing surfaces — the dark cards sit
+            quietly on the dark tile and let the <code>pushflip</code> gradient
+            wordmark carry brand identity. The avatar variant is for anything
+            that gets circle-cropped or shown at small sizes on a contrasting
+            surface (Twitter/X, Discord, Farcaster, favicons) — the white cards
+            with brand-colored purple/green suits stay readable all the way down
+            to ~48px.
+          </p>
+          <p>
+            <strong>Same geometry.</strong> Both variants share identical card
+            positions, rotations, and pivot (<code>(256, 650)</code>), so they
+            read as two states of the same mark rather than two unrelated logos.
+          </p>
+          <p>
+            <strong>Self-contained tile.</strong> Both fill the entire 512×512
+            square with a solid <code>#0a0a0f</code> background — no border, no
+            rounded corners, no transparent edges. The dark tile is what matches
+            the Twitter header and the site hero.
+          </p>
+          <p>
+            <strong>Font fallback.</strong> The <code>pushflip</code> wordmark
+            uses <code>Space Grotesk</code> and the suits use
+            <code>Georgia</code>. When loaded as an <code>&lt;img&gt;</code>,
+            browsers fall back to <code>Helvetica Neue</code>/<code>Arial</code>
+            for the wordmark and <code>Times New Roman</code> for the suits. For
+            a fully portable asset, convert the
+            <code>&lt;text&gt;</code> elements to paths in Figma or Inkscape
+            before exporting.
+          </p>
+        </div>
+      </section>
+
+      <div class="back-link-wrap">
+        <a href="../index.html" class="back-link">← home</a>
+        <a href="twitter-header.html" class="back-link">twitter header →</a>
+      </div>
+    </div>
+  </body>
+</html>
